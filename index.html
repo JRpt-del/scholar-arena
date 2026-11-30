@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>默研</title>
 <style>
   :root{
@@ -11,159 +12,274 @@
            -apple-system,BlinkMacSystemFont,"Helvetica Neue","Helvetica",
            "PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
-    --bg:#fff; --bg2:#fbfbfd; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
-    --line:#d2d2d7; --link:#06c;
+    /* iOS system tones, kept strictly grayscale */
+    --bg:#f2f2f7;            /* systemGroupedBackground */
+    --card:#ffffff;          /* secondarySystemGroupedBackground */
+    --ink:#1c1c1e;           --ink2:#8e8e93; --ink3:#c7c7cc;
+    --line:#d1d1d6;          --line2:#c6c6c8;
+    --btnBg:#1c1c1e;         --btnFg:#ffffff;
+    --sheetHandle:#c7c7cc;
   }
-  @media (prefers-color-scheme:dark){
-    :root{--bg:#000;--bg2:#0a0a0a;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--line:#424245;--link:#2997ff}
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#000; --card:#1c1c1e; --ink:#f5f5f7; --ink2:#8e8e93; --ink3:#48484a;
+      --line:#38383a; --line2:#2c2c2e; --btnBg:#f5f5f7; --btnFg:#1c1c1e; --sheetHandle:#48484a;
+    }
   }
-  *{margin:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  *{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
   body{
     font-family:var(--font);background:var(--bg);color:var(--ink);
     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
     text-rendering:optimizeLegibility;
+    overflow:hidden;
   }
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-  .nav{
-    position:sticky;top:0;z-index:50;height:44px;
-    background:rgba(255,255,255,.8);
+  /* App shell: viewport height, content scrolls, tab bar fixed */
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);position:relative}
+  .main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+
+  /* View switching */
+  .view{display:none}
+  .view.active{display:block}
+
+  /* Large title (iOS 34pt) */
+  .ltitle{padding:8px 20px 6px}
+  .ltitle h1{font-size:34px;line-height:1.06;font-weight:700;letter-spacing:-.02em}
+  .ltitle .lede{margin-top:6px;font-size:15px;line-height:1.4;color:var(--ink2);letter-spacing:-.011em}
+
+  /* Primary action: one per screen */
+  .primary{padding:18px 20px 26px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;height:50px;width:100%;
+    background:var(--btnBg);color:var(--btnFg);border-radius:14px;
+    font-size:17px;font-weight:600;letter-spacing:-.022em;transition:transform .1s ease-out,opacity .15s;
+  }
+  .btn:active{transform:scale(.985);opacity:.92}
+
+  /* Grouped list (iOS Settings) */
+  .group{margin:0 16px 35px}
+  .group-header{padding:0 16px 6px;font-size:13px;line-height:1.4;color:var(--ink2);letter-spacing:0;text-transform:uppercase;font-weight:400}
+  .list{background:var(--card);border-radius:10px;overflow:hidden}
+  .row{display:flex;align-items:center;min-height:44px;padding:11px 16px;gap:12px}
+  .row+.row{border-top:.5px solid var(--line2)}
+  .row .label{font-size:17px;line-height:1.29;letter-spacing:-.022em;flex:1}
+  .row .value{font-size:17px;line-height:1.29;color:var(--ink2);letter-spacing:-.022em;text-align:right;max-width:60%;word-break:break-word}
+  .row .value.mono{font-family:var(--mono);font-size:13px;letter-spacing:0}
+  .row.tap{cursor:pointer}
+  .row.tap:active{background:var(--line2)}
+  .chev{flex:0 0 auto;color:var(--ink3)}
+  .badge{flex:0 0 auto;font-size:13px;color:var(--ink);background:var(--line2);border-radius:6px;padding:0 8px;line-height:20px;font-weight:600}
+
+  /* Install ordered steps inside a list */
+  .steprow .num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--btnBg);color:var(--btnFg);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .steprow .body .t{font-size:17px;line-height:1.29;letter-spacing:-.022em}
+  .steprow .body .s{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--ink2);letter-spacing:0}
+
+  /* Hero lockup on Home */
+  .lockup{padding:20px 20px 4px}
+  .lockup .wordmark{font-size:28px;font-weight:700;letter-spacing:-.022em}
+  .lockup .tag{margin-top:4px;font-size:17px;line-height:1.35;color:var(--ink2);letter-spacing:-.022em;max-width:34ch}
+
+  /* Tab bar */
+  .tabbar{
+    flex:0 0 auto;height:calc(49px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+    background:rgba(249,249,249,.86);
     -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:1px solid rgba(0,0,0,0);
+    border-top:.5px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);
   }
-  @media(prefers-color-scheme:dark){.nav{background:rgba(0,0,0,.8)}}
-  @media(prefers-reduced-transparency:reduce){.nav{background:var(--bg)}}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
-  .nav .logo{font-size:21px;font-weight:600;letter-spacing:-.022em}
-  .nav ul{display:flex;gap:0;list-style:none}
-  .nav li a{display:block;padding:0 10px;font-size:12px;line-height:44px;color:var(--ink2)}
-  .nav li a:hover{color:var(--ink)}
+  @media(prefers-color-scheme:dark){.tabbar{background:rgba(28,28,30,.86)}}
+  @media(prefers-reduced-transparency:reduce){.tabbar{background:var(--card)}}
+  .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2);height:49px}
+  .tab svg{width:26px;height:26px;display:block}
+  .tab .lbl{font-size:10px;line-height:1;letter-spacing:0}
+  .tab.active{color:var(--ink)}
+  .tab.active .lbl{font-weight:600}
 
-  .hero{padding:90px 0 70px;text-align:center}
-  .hero h1{font-size:clamp(40px,9vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.03em}
-  .hero .lede{
-    margin:14px auto 0;max-width:680px;
-    font-size:clamp(19px,3.4vw,28px);line-height:1.2;font-weight:400;letter-spacing:-.014em;color:var(--ink2)
+  /* Sheet (iOS modal from bottom) */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity .25s ease;z-index:60}
+  .scrim.open{opacity:1;visibility:visible}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:480px;margin:0 auto;
+    background:var(--bg);border-radius:13px 13px 0 0;max-height:86dvh;overflow-y:auto;
+    transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);
+    padding-bottom:calc(20px + env(safe-area-inset-bottom));
   }
-  .cta{margin-top:34px;display:flex;gap:34px;justify-content:center;flex-wrap:wrap}
-  .cta a{font-size:17px;line-height:1.4;font-weight:400;letter-spacing:-.022em;display:inline-flex;align-items:baseline}
-  .cta a.primary{color:var(--link)}
-  .cta a.secondary{color:var(--ink2)}
-  .cta a::after{content:"\203A";margin-left:.32em;font-weight:400}
-  .cta a:hover{text-decoration:underline;text-underline-offset:3px}
-  .hero .fineprint{margin-top:26px;font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
+  .sheet.open{transform:translateY(0)}
+  .sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--sheetHandle);margin:6px auto 4px}
+  .sheet .stitle{padding:14px 20px 10px;font-size:17px;font-weight:600;letter-spacing:-.022em}
+  .sheet .sbody{padding:0 20px 20px;font-size:15px;line-height:1.4;color:var(--ink2);letter-spacing:-.011em}
+  .sheet .sbody strong{color:var(--ink);font-weight:600}
+  .sheet .sbody .hash{display:block;font-family:var(--mono);font-size:12px;color:var(--ink);letter-spacing:0;word-break:break-all;background:var(--card);border-radius:8px;padding:10px 12px;margin-top:10px}
+  .copyrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;color:var(--ink);font-size:15px;font-weight:600}
+  .copyrow.done{color:var(--ink2)}
 
-  .section{padding:90px 0}
-  .section.alt{background:var(--bg2)}
-  .section .eyebrow{text-align:center;font-size:14px;line-height:1.4;color:var(--ink3);letter-spacing:0;margin-bottom:14px}
-  .statement{text-align:center;font-size:clamp(28px,5.6vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.02em;max-width:760px;margin:0 auto}
-
-  .specs-head{text-align:center;margin-bottom:40px}
-  .specs-head h2{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
-  .specs{border-top:1px solid var(--line)}
-  .spec-row{display:flex;justify-content:space-between;gap:24px;align-items:baseline;border-bottom:1px solid var(--line);padding:16px 4px}
-  .spec-row dt{font-size:14px;line-height:1.4;color:var(--ink2);letter-spacing:0;flex:0 0 auto}
-  .spec-row dd{text-align:right;font-size:17px;line-height:1.4;letter-spacing:-.022em;word-break:break-all}
-  .spec-row dd.mono{font-family:var(--mono);font-size:13px;color:var(--ink2);letter-spacing:0}
-
-  .install-head{text-align:center;margin-bottom:48px}
-  .install-head h2{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
-  .steps{display:grid;grid-template-columns:1fr;gap:0;max-width:640px;margin:0 auto}
-  .step{display:flex;gap:22px;padding:28px 0;border-bottom:1px solid var(--line)}
-  .step:first-child{border-top:1px solid var(--line)}
-  .step .num{font-size:14px;line-height:1.6;color:var(--ink3);letter-spacing:0;flex:0 0 auto;width:28px}
-  .step .txt{font-size:17px;line-height:1.4;letter-spacing:-.022em}
-  .step .txt small{display:block;margin-top:6px;font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0;font-weight:400}
-
-  .scan{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:54px}
-  .scan img{width:104px;height:104px;padding:6px;background:#fff;border-radius:10px;display:block}
-  .scan p{font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
-  .scan p code{font-family:var(--mono);font-size:12px}
-
-  footer{padding:24px 0 40px;border-top:1px solid var(--line)}
-  footer .wrap{font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
-  footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-  @media(min-width:734px){
-    .nav li a{padding:0 12px}
-    .hero{padding:130px 0 110px}
-    .section{padding:130px 0}
-    .step .num{font-size:17px;width:auto}
-  }
-  @media(prefers-contrast:more){:root{--ink2:#4a4a4f;--line:#8e8e93}}
+  @media(prefers-reduced-motion:reduce){.sheet{transition:none}.scrim{transition:none}}
 </style>
 </head>
 <body>
+<div class="app">
 
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top">默研</a>
-    <ul>
-      <li><a href="#statement">The idea</a></li>
-      <li><a href="#specs">Tech specs</a></li>
-      <li><a href="#install">Install</a></li>
-    </ul>
-  </div>
-</nav>
+  <main class="main">
 
-<main id="top">
-
-  <section class="hero wrap">
-    <h1>默研</h1>
-    <p class="lede">Anonymous peer review for the work nobody sees.</p>
-    <div class="cta">
-      <a class="primary" href="https://github.com/JRpt-del/scholar-arena/releases/download/v0.1.1/moyan-v0.1.1-release.apk">Download APK</a>
-      <a class="secondary" href="#specs">Tech specs</a>
-    </div>
-    <p class="fineprint">Android 8.0+ · 6.4&nbsp;MB · v0.1.1</p>
-  </section>
-
-  <section class="section alt" id="statement">
-    <div class="wrap">
-      <p class="eyebrow">The idea</p>
-      <p class="statement">The work decides.</p>
-    </div>
-  </section>
-
-  <section class="section" id="specs">
-    <div class="wrap">
-      <div class="specs-head"><h2>Tech specs</h2></div>
-      <dl class="specs">
-        <div class="spec-row"><dt>Version</dt><dd>0.1.1</dd></div>
-        <div class="spec-row"><dt>Package</dt><dd class="mono">com.scholarsanctuary.app</dd></div>
-        <div class="spec-row"><dt>Requires</dt><dd>Android 8.0+</dd></div>
-        <div class="spec-row"><dt>Signed by</dt><dd>Scholar Sanctuary</dd></div>
-        <div class="spec-row"><dt>Size</dt><dd>6.4&nbsp;MB</dd></div>
-        <div class="spec-row"><dt>SHA-256</dt><dd class="mono">3a6172af487c0e24a4dac5bbdd550489acb8b3b58920a6bd7b3a1aa64c5d780b</dd></div>
-      </dl>
-      <div class="scan">
-        <img src="qr.png" alt="QR code" width="104" height="104">
-        <p>Scan to open on your phone<br><code>jrpt-del.github.io/scholar-arena</code></p>
+    <!-- HOME -->
+    <section class="view active" id="home">
+      <div class="lockup">
+        <div class="wordmark">默研</div>
+        <p class="tag">Anonymous peer review for the work nobody sees.</p>
       </div>
-    </div>
-  </section>
+      <div class="primary">
+        <a class="btn" href="https://github.com/JRpt-del/scholar-arena/releases/download/v0.1.1/moyan-v0.1.1-release.apk">Download APK</a>
+      </div>
+      <div class="group">
+        <div class="group-header">At a glance</div>
+        <div class="list">
+          <div class="row tap" data-sheet="idea">
+            <span class="label">The idea</span>
+            <span class="chev"><svg viewBox="0 0 12 20" fill="none"><path d="M2 2l7 8-7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="row tap" data-sheet="privacy">
+            <span class="label">Privacy</span>
+            <span class="chev"><svg viewBox="0 0 12 20" fill="none"><path d="M2 2l7 8-7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="row"><span class="label">Version</span><span class="value">0.1.1</span></div>
+          <div class="row"><span class="label">Size</span><span class="value">6.4 MB</span></div>
+          <div class="row"><span class="label">Requires</span><span class="value">Android 8.0+</span></div>
+        </div>
+      </div>
+    </section>
 
-  <section class="section alt" id="install">
-    <div class="wrap">
-      <div class="install-head"><h2>How to install</h2></div>
-      <ol class="steps">
-        <li class="step"><span class="num">01</span><span class="txt">Download the file<small>Open this page in your phone's browser and tap Download. Skip WeChat's browser, it blocks APKs.</small></span></li>
-        <li class="step"><span class="num">02</span><span class="txt">Open the file<small>Pull down the notification shade and tap the download. If your phone asks about unknown sources, let your browser install.</small></span></li>
-        <li class="step"><span class="num">03</span><span class="txt">Done<small>默研 shows up on your home screen.</small></span></li>
-      </ol>
-    </div>
-  </section>
+    <!-- SPECS -->
+    <section class="view" id="specs">
+      <div class="ltitle"><h1>Tech specs</h1><p class="lede">Everything in the package.</p></div>
+      <div class="group">
+        <div class="group-header">Build</div>
+        <div class="list">
+          <div class="row"><span class="label">Version</span><span class="value">0.1.1</span></div>
+          <div class="row"><span class="label">Build</span><span class="value">2</span></div>
+          <div class="row"><span class="label">Size</span><span class="value">6.4 MB</span></div>
+          <div class="row"><span class="label">Min Android</span><span class="value">8.0 (API 26)</span></div>
+          <div class="row"><span class="label">Target Android</span><span class="value">15 (API 35)</span></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-header">Signing</div>
+        <div class="list">
+          <div class="row"><span class="label">Signed by</span><span class="value">Scholar Sanctuary</span></div>
+          <div class="row"><span class="label">Scheme</span><span class="value">v2</span></div>
+          <div class="row tap" data-sheet="sha">
+            <span class="label">SHA-256</span>
+            <span class="value mono">3a6172af…</span>
+            <span class="chev"><svg viewBox="0 0 12 20" fill="none"><path d="M2 2l7 8-7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-header">Package</div>
+        <div class="list">
+          <div class="row tap" data-sheet="pkg">
+            <span class="label">Application ID</span>
+            <span class="value mono">com.scholarsanctuary.app</span>
+            <span class="chev"><svg viewBox="0 0 12 20" fill="none"><path d="M2 2l7 8-7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-</main>
+    <!-- INSTALL -->
+    <section class="view" id="install">
+      <div class="ltitle"><h1>How to install</h1><p class="lede">Three steps. Takes about a minute.</p></div>
+      <div class="group">
+        <div class="group-header">Steps</div>
+        <div class="list">
+          <div class="row steprow">
+            <span class="num">1</span>
+            <span class="body"><span class="t">Download the file</span><span class="s">Open this page in your phone's browser and tap Download.</span></span>
+          </div>
+          <div class="row steprow">
+            <span class="num">2</span>
+            <span class="body"><span class="t">Open the file</span><span class="s">Pull down the notification shade, tap the download. If asked about unknown sources, let your browser install.</span></span>
+          </div>
+          <div class="row steprow">
+            <span class="num">3</span>
+            <span class="body"><span class="t">Done</span><span class="s">默研 shows up on your home screen.</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-header">Heads up</div>
+        <div class="list">
+          <div class="row tap" data-sheet="wechat">
+            <span class="label">Using WeChat?</span>
+            <span class="chev"><svg viewBox="0 0 12 20" fill="none"><path d="M2 2l7 8-7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="row tap" data-sheet="warning">
+            <span class="label">Why the "unknown source" prompt</span>
+            <span class="chev"><svg viewBox="0 0 12 20" fill="none"><path d="M2 2l7 8-7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap legal">
-    <span>Copyright © 2026 Moyan. All rights reserved.</span>
-    <span>We don't store real names, titles, or schools.</span>
-  </div>
-</footer>
+  </main>
 
+  <!-- Tab bar -->
+  <nav class="tabbar" aria-label="Tabs">
+    <button class="tab active" data-tab="home" aria-label="Home">
+      <svg viewBox="0 0 28 28" fill="none"><path d="M4 12.5L14 4l10 8.5V23a1 1 0 0 1-1 1h-6v-7h-6v7H5a1 1 0 0 1-1-1V12.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="lbl">Home</span>
+    </button>
+    <button class="tab" data-tab="specs" aria-label="Specs">
+      <svg viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 9h8M10 13h8M10 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="lbl">Specs</span>
+    </button>
+    <button class="tab" data-tab="install" aria-label="Install">
+      <svg viewBox="0 0 28 28" fill="none"><path d="M14 4v12M9 11l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="lbl">Install</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- Sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="stitle" id="sheetTitle"></div>
+  <div class="sbody" id="sheetBody"></div>
+</div>
+
+<script>
+(function(){
+  var views={home:'home',specs:'specs',install:'install'};
+  var tabs=document.querySelectorAll('.tab');
+  function show(id){
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+    document.getElementById(id).classList.add('active');
+    tabs.forEach(function(t){t.classList.toggle('active',t.dataset.tab===id)});
+    document.querySelector('.main').scrollTop=0;
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.tab)})});
+
+  var sheets={
+    idea:{t:'The idea',b:'<strong>The work decides.</strong><br><br>默研 is an anonymous arena for peer review. No real names, no titles, no institutions on file. You show up as a pseudonym, and what you wrote is all anyone sees.<br><br>Trust is earned by doing review well, not by who you are.'},
+    privacy:{t:'Privacy',b:'The app is offline. It talks to no server, reads no contacts, no location, no ad IDs. Nothing about you leaves the device.<br><br>The platform never stores real names, titles, or schools.'},
+    sha:{t:'SHA-256',b:'Verify the download is untouched.<span class="hash">3a6172af487c0e24a4dac5bbdd550489acb8b3b58920a6bd7b3a1aa64c5d780b</span><div class="copyrow" id="copySha">Copy</div>'},
+    pkg:{t:'Application ID',b:'The internal package name, used for updates and signing.<span class="hash">com.scholarsanctuary.app</span>'},
+    wechat:{t:'Using WeChat?',b:"WeChat's in-app browser blocks APK downloads. Tap the three dots up top, choose Open in browser, then tap Download."}
+    ,warning:{t:'About "unknown source"',b:"Android shows that prompt for any app installed outside a store. It's standard. Allow your browser to install this once, and you're set."}
+  };
+  var scrim=document.getElementById('scrim'),sheet=document.getElementById('sheet');
+  function openSheet(key){var s=sheets[key];if(!s)return;document.getElementById('sheetTitle').textContent=s.t;document.getElementById('sheetBody').innerHTML=s.b;scrim.classList.add('open');sheet.classList.add('open');
+    if(key==='sha'){var c=document.getElementById('copySha');if(c)c.addEventListener('click',function(){navigator.clipboard.writeText('3a6172af487c0e24a4dac5bbdd550489acb8b3b58920a6bd7b3a1aa64c5d780b');c.textContent='Copied';c.classList.add('done')})}
+  }
+  function closeSheet(){scrim.classList.remove('open');sheet.classList.remove('open')}
+  document.querySelectorAll('[data-sheet]').forEach(function(r){r.addEventListener('click',function(){openSheet(r.dataset.sheet)})});
+  scrim.addEventListener('click',closeSheet);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+})();
+</script>
 </body>
 </html>
