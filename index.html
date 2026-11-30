@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>学者净土</title>
+<title>默研</title>
 <style>
   :root{
     --font:"SF Pro SC","SF Pro Display","SF Pro Text","SF Pro Icons",
@@ -27,7 +27,6 @@
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1024px;margin:0 auto;padding:0 22px}
 
-  /* 导航：苹果式超薄毛玻璃，44px 高，字距紧 */
   .nav{
     position:sticky;top:0;z-index:50;height:44px;
     background:rgba(255,255,255,.8);
@@ -42,11 +41,8 @@
   .nav li a{display:block;padding:0 10px;font-size:12px;line-height:44px;color:var(--ink2)}
   .nav li a:hover{color:var(--ink)}
 
-  /* Hero：苹果产品页式超大标题，文字链接 CTA，无色块按钮 */
   .hero{padding:90px 0 70px;text-align:center}
-  .hero h1{
-    font-size:clamp(40px,9vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.03em;
-  }
+  .hero h1{font-size:clamp(40px,9vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.03em}
   .hero .lede{
     margin:14px auto 0;max-width:680px;
     font-size:clamp(19px,3.4vw,28px);line-height:1.2;font-weight:400;letter-spacing:-.014em;color:var(--ink2)
@@ -59,30 +55,19 @@
   .cta a:hover{text-decoration:underline;text-underline-offset:3px}
   .hero .fineprint{margin-top:26px;font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
 
-  /* 章节切换背景 */
   .section{padding:90px 0}
   .section.alt{background:var(--bg2)}
-  .section .eyebrow{
-    text-align:center;font-size:14px;line-height:1.4;color:var(--ink3);letter-spacing:0;margin-bottom:14px
-  }
-  .statement{
-    text-align:center;font-size:clamp(28px,5.6vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.02em;max-width:760px;margin:0 auto
-  }
-  .statement .soft{color:var(--ink2);font-weight:400}
+  .section .eyebrow{text-align:center;font-size:14px;line-height:1.4;color:var(--ink3);letter-spacing:0;margin-bottom:14px}
+  .statement{text-align:center;font-size:clamp(28px,5.6vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.02em;max-width:760px;margin:0 auto}
 
-  /* 技术规格：苹果规格页式开放排版，左标题右值，超细分隔 */
   .specs-head{text-align:center;margin-bottom:40px}
   .specs-head h2{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
   .specs{border-top:1px solid var(--line)}
-  .spec-row{
-    display:flex;justify-content:space-between;gap:24px;align-items:baseline;
-    border-bottom:1px solid var(--line);padding:16px 4px
-  }
+  .spec-row{display:flex;justify-content:space-between;gap:24px;align-items:baseline;border-bottom:1px solid var(--line);padding:16px 4px}
   .spec-row dt{font-size:14px;line-height:1.4;color:var(--ink2);letter-spacing:0;flex:0 0 auto}
   .spec-row dd{text-align:right;font-size:17px;line-height:1.4;letter-spacing:-.022em;word-break:break-all}
   .spec-row dd.mono{font-family:var(--mono);font-size:13px;color:var(--ink2);letter-spacing:0}
 
-  /* 安装：编号式，大号灰数字 */
   .install-head{text-align:center;margin-bottom:48px}
   .install-head h2{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
   .steps{display:grid;grid-template-columns:1fr;gap:0;max-width:640px;margin:0 auto}
@@ -92,13 +77,11 @@
   .step .txt{font-size:17px;line-height:1.4;letter-spacing:-.022em}
   .step .txt small{display:block;margin-top:6px;font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0;font-weight:400}
 
-  /* 扫码：极简 */
   .scan{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:54px}
   .scan img{width:104px;height:104px;padding:6px;background:#fff;border-radius:10px;display:block}
   .scan p{font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
   .scan p code{font-family:var(--mono);font-size:12px}
 
-  /* 页脚：苹果式细 footer */
   footer{padding:24px 0 40px;border-top:1px solid var(--line)}
   footer .wrap{font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
   footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -114,13 +97,13 @@
 </head>
 <body>
 
-<nav class="nav" aria-label="主导航">
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#top">学者净土</a>
+    <a class="logo" href="#top">默研</a>
     <ul>
-      <li><a href="#statement">理念</a></li>
-      <li><a href="#specs">技术规格</a></li>
-      <li><a href="#install">安装</a></li>
+      <li><a href="#statement">The idea</a></li>
+      <li><a href="#specs">Tech specs</a></li>
+      <li><a href="#install">Install</a></li>
     </ul>
   </div>
 </nav>
@@ -128,47 +111,47 @@
 <main id="top">
 
   <section class="hero wrap">
-    <h1>学者净土</h1>
-    <p class="lede">一个匿名的研究擂台。<br>在家写的稿子，也能被认真看到。</p>
+    <h1>默研</h1>
+    <p class="lede">Anonymous peer review for the work nobody sees.</p>
     <div class="cta">
-      <a class="primary" href="https://github.com/JRpt-del/scholar-arena/releases/download/v0.1.0/scholar-arena-v0.1.0-release.apk">下载 APK</a>
-      <a class="secondary" href="#specs">技术规格</a>
+      <a class="primary" href="https://github.com/JRpt-del/scholar-arena/releases/download/v0.1.1/moyan-v0.1.1-release.apk">Download APK</a>
+      <a class="secondary" href="#specs">Tech specs</a>
     </div>
-    <p class="fineprint">Android 8.0 及以上 · 6.4&nbsp;MB · v0.1.0</p>
+    <p class="fineprint">Android 8.0+ · 6.4&nbsp;MB · v0.1.1</p>
   </section>
 
   <section class="section alt" id="statement">
     <div class="wrap">
-      <p class="eyebrow">理念</p>
-      <p class="statement">作品说了算。</p>
+      <p class="eyebrow">The idea</p>
+      <p class="statement">The work decides.</p>
     </div>
   </section>
 
   <section class="section" id="specs">
     <div class="wrap">
-      <div class="specs-head"><h2>技术规格</h2></div>
+      <div class="specs-head"><h2>Tech specs</h2></div>
       <dl class="specs">
-        <div class="spec-row"><dt>版本</dt><dd>0.1.0</dd></div>
-        <div class="spec-row"><dt>包名</dt><dd class="mono">com.scholarsanctuary.app</dd></div>
-        <div class="spec-row"><dt>系统要求</dt><dd>Android 8.0 及以上</dd></div>
-        <div class="spec-row"><dt>签名</dt><dd>Scholar Sanctuary</dd></div>
-        <div class="spec-row"><dt>大小</dt><dd>6.4&nbsp;MB</dd></div>
-        <div class="spec-row"><dt>SHA-256</dt><dd class="mono">04c551e22ab309386910e60efba94ee9ecc4dceea7ca2318f88fa41516739439</dd></div>
+        <div class="spec-row"><dt>Version</dt><dd>0.1.1</dd></div>
+        <div class="spec-row"><dt>Package</dt><dd class="mono">com.scholarsanctuary.app</dd></div>
+        <div class="spec-row"><dt>Requires</dt><dd>Android 8.0+</dd></div>
+        <div class="spec-row"><dt>Signed by</dt><dd>Scholar Sanctuary</dd></div>
+        <div class="spec-row"><dt>Size</dt><dd>6.4&nbsp;MB</dd></div>
+        <div class="spec-row"><dt>SHA-256</dt><dd class="mono">3a6172af487c0e24a4dac5bbdd550489acb8b3b58920a6bd7b3a1aa64c5d780b</dd></div>
       </dl>
       <div class="scan">
-        <img src="qr.png" alt="二维码" width="104" height="104">
-        <p>扫一扫，手机打开<br><code>jrpt-del.github.io/scholar-arena</code></p>
+        <img src="qr.png" alt="QR code" width="104" height="104">
+        <p>Scan to open on your phone<br><code>jrpt-del.github.io/scholar-arena</code></p>
       </div>
     </div>
   </section>
 
   <section class="section alt" id="install">
     <div class="wrap">
-      <div class="install-head"><h2>如何安装</h2></div>
+      <div class="install-head"><h2>How to install</h2></div>
       <ol class="steps">
-        <li class="step"><span class="num">01</span><span class="txt">下载安装包<small>用系统浏览器打开本页，点上方「下载 APK」。不要用微信内置浏览器。</small></span></li>
-        <li class="step"><span class="num">02</span><span class="txt">打开文件<small>下拉通知栏，点「已下载」。系统提示未知来源时，允许当前浏览器安装。</small></span></li>
-        <li class="step"><span class="num">03</span><span class="txt">完成<small>回到桌面，找到「学者净土」。</small></span></li>
+        <li class="step"><span class="num">01</span><span class="txt">Download the file<small>Open this page in your phone's browser and tap Download. Skip WeChat's browser, it blocks APKs.</small></span></li>
+        <li class="step"><span class="num">02</span><span class="txt">Open the file<small>Pull down the notification shade and tap the download. If your phone asks about unknown sources, let your browser install.</small></span></li>
+        <li class="step"><span class="num">03</span><span class="txt">Done<small>默研 shows up on your home screen.</small></span></li>
       </ol>
     </div>
   </section>
@@ -177,8 +160,8 @@
 
 <footer>
   <div class="wrap legal">
-    <span>Copyright © 2026 Scholar Sanctuary. 保留所有权利。</span>
-    <span>平台不存任何真实身份字段</span>
+    <span>Copyright © 2026 Moyan. All rights reserved.</span>
+    <span>We don't store real names, titles, or schools.</span>
   </div>
 </footer>
 
