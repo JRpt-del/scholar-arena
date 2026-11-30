@@ -4,275 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>学者净土 · 下载</title>
+<title>学者净土</title>
 <style>
-  /* ---------- 字体：苹果官网同款系统字体栈 ---------- */
-  :root {
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro Icons",
-            "Helvetica Neue", "Helvetica", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
-    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  :root{
+    --font:"SF Pro SC","SF Pro Display","SF Pro Text","SF Pro Icons",
+           -apple-system,BlinkMacSystemFont,"Helvetica Neue","Helvetica",
+           "PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --bg:#fff; --bg2:#fbfbfd; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
+    --line:#d2d2d7; --link:#06c;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#000;--bg2:#0a0a0a;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--line:#424245;--link:#2997ff}
+  }
+  *{margin:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font);background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1024px;margin:0 auto;padding:0 22px}
 
-    /* ---------- 灰阶（浅色）---------- */
-    --bg: #ffffff;
-    --bg-alt: #f5f5f7;
-    --ink: #1d1d1f;
-    --ink-2: #6e6e73;
-    --line: #d2d2d7;
-    --btn-bg: #1d1d1f;
-    --btn-fg: #ffffff;
-    --card: #ffffff;
+  /* 导航：苹果式超薄毛玻璃，44px 高，字距紧 */
+  .nav{
+    position:sticky;top:0;z-index:50;height:44px;
+    background:rgba(255,255,255,.8);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(0,0,0,0);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #000000;
-      --bg-alt: #1d1d1f;
-      --ink: #f5f5f7;
-      --ink-2: #86868b;
-      --line: #424245;
-      --btn-bg: #f5f5f7;
-      --btn-fg: #1d1d1f;
-      --card: #1d1d1f;
-    }
-  }
+  @media(prefers-color-scheme:dark){.nav{background:rgba(0,0,0,.8)}}
+  @media(prefers-reduced-transparency:reduce){.nav{background:var(--bg)}}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+  .nav .logo{font-size:21px;font-weight:600;letter-spacing:-.022em}
+  .nav ul{display:flex;gap:0;list-style:none}
+  .nav li a{display:block;padding:0 10px;font-size:12px;line-height:44px;color:var(--ink2)}
+  .nav li a:hover{color:var(--ink)}
 
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: var(--font);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 17px;                 /* Body 17/22 */
-    line-height: 1.4118;             /* 22px */
-    letter-spacing: -0.021em;        /* 正文 17px 的 Apple 字距 */
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: "kern", "liga", "calt";
+  /* Hero：苹果产品页式超大标题，文字链接 CTA，无色块按钮 */
+  .hero{padding:90px 0 70px;text-align:center}
+  .hero h1{
+    font-size:clamp(40px,9vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.03em;
   }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+  .hero .lede{
+    margin:14px auto 0;max-width:680px;
+    font-size:clamp(19px,3.4vw,28px);line-height:1.2;font-weight:400;letter-spacing:-.014em;color:var(--ink2)
+  }
+  .cta{margin-top:34px;display:flex;gap:34px;justify-content:center;flex-wrap:wrap}
+  .cta a{font-size:17px;line-height:1.4;font-weight:400;letter-spacing:-.022em;display:inline-flex;align-items:baseline}
+  .cta a.primary{color:var(--link)}
+  .cta a.secondary{color:var(--ink2)}
+  .cta a::after{content:"\203A";margin-left:.32em;font-weight:400}
+  .cta a:hover{text-decoration:underline;text-underline-offset:3px}
+  .hero .fineprint{margin-top:26px;font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
 
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-  .prose { max-width: 680px; margin: 0 auto; }
+  /* 章节切换背景 */
+  .section{padding:90px 0}
+  .section.alt{background:var(--bg2)}
+  .section .eyebrow{
+    text-align:center;font-size:14px;line-height:1.4;color:var(--ink3);letter-spacing:0;margin-bottom:14px
+  }
+  .statement{
+    text-align:center;font-size:clamp(28px,5.6vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.02em;max-width:760px;margin:0 auto
+  }
+  .statement .soft{color:var(--ink2);font-weight:400}
 
-  /* ---------- 顶部栏：控件层材质 ---------- */
-  .chrome {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(255,255,255,0.72);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--line);
+  /* 技术规格：苹果规格页式开放排版，左标题右值，超细分隔 */
+  .specs-head{text-align:center;margin-bottom:40px}
+  .specs-head h2{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .specs{border-top:1px solid var(--line)}
+  .spec-row{
+    display:flex;justify-content:space-between;gap:24px;align-items:baseline;
+    border-bottom:1px solid var(--line);padding:16px 4px
   }
-  @media (prefers-color-scheme: dark) {
-    .chrome { background: rgba(0,0,0,0.72); }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .chrome { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  }
-  .chrome .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 48px;
-  }
-  .brand { font-size: 17px; font-weight: 600; letter-spacing: -0.021em; text-decoration: none; }
-  .chrome a.download-link { font-size: 14px; text-decoration: none; color: var(--ink); opacity: .85; }
-  .chrome a.download-link:hover { opacity: 1; }
+  .spec-row dt{font-size:14px;line-height:1.4;color:var(--ink2);letter-spacing:0;flex:0 0 auto}
+  .spec-row dd{text-align:right;font-size:17px;line-height:1.4;letter-spacing:-.022em;word-break:break-all}
+  .spec-row dd.mono{font-family:var(--mono);font-size:13px;color:var(--ink2);letter-spacing:0}
 
-  /* ---------- Hero ---------- */
-  .hero { padding: 88px 0 72px; text-align: center; }
-  .eyebrow {
-    font-size: 12px; line-height: 16px; font-weight: 600;      /* Caption 1 */
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
-    margin-bottom: 18px;
-  }
-  h1 {
-    font-size: 56px; line-height: 1.0714; font-weight: 700;    /* 移动端大标题 */
-    letter-spacing: -0.02em;
-  }
-  .tagline {
-    font-size: 24px; line-height: 1.2083; font-weight: 400;    /* 移动端 Title 1 级 */
-    letter-spacing: -0.015em; color: var(--ink-2);
-    margin: 18px auto 0; max-width: 620px;
-  }
-  .cta-row { margin-top: 40px; display: flex; justify-content: center; }
+  /* 安装：编号式，大号灰数字 */
+  .install-head{text-align:center;margin-bottom:48px}
+  .install-head h2{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .steps{display:grid;grid-template-columns:1fr;gap:0;max-width:640px;margin:0 auto}
+  .step{display:flex;gap:22px;padding:28px 0;border-bottom:1px solid var(--line)}
+  .step:first-child{border-top:1px solid var(--line)}
+  .step .num{font-size:14px;line-height:1.6;color:var(--ink3);letter-spacing:0;flex:0 0 auto;width:28px}
+  .step .txt{font-size:17px;line-height:1.4;letter-spacing:-.022em}
+  .step .txt small{display:block;margin-top:6px;font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0;font-weight:400}
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 12px 28px;                       /* 点击目标 ≥44 */
-    background: var(--btn-bg); color: var(--btn-fg);
-    border-radius: 980px;                                       /* Apple 胶囊 */
-    font-size: 17px; font-weight: 600; letter-spacing: -0.021em; text-decoration: none;
-    transition: transform .1s ease-out, opacity .15s ease-out;
-  }
-  .btn:hover { opacity: .88; }
-  .btn:active { transform: scale(.97); }
+  /* 扫码：极简 */
+  .scan{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:54px}
+  .scan img{width:104px;height:104px;padding:6px;background:#fff;border-radius:10px;display:block}
+  .scan p{font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
+  .scan p code{font-family:var(--mono);font-size:12px}
 
-  .hero-meta {
-    margin-top: 20px; font-size: 13px; line-height: 18px; color: var(--ink-2);  /* Footnote */
-  }
-  .hero-meta .dot { margin: 0 8px; opacity: .6; }
+  /* 页脚：苹果式细 footer */
+  footer{padding:24px 0 40px;border-top:1px solid var(--line)}
+  footer .wrap{font-size:12px;line-height:1.5;color:var(--ink3);letter-spacing:0}
+  footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-  /* ---------- 三个要点 ---------- */
-  .pillars { background: var(--bg-alt); padding: 72px 0; }
-  .pillars-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
-  .pillar h2 {
-    font-size: 24px; line-height: 1.2083; font-weight: 600; letter-spacing: -0.015em;  /* Title 2 */
-    margin-bottom: 10px;
+  @media(min-width:734px){
+    .nav li a{padding:0 12px}
+    .hero{padding:130px 0 110px}
+    .section{padding:130px 0}
+    .step .num{font-size:17px;width:auto}
   }
-  .pillar p { color: var(--ink-2); font-size: 17px; line-height: 1.4118; max-width: 440px; }
-
-  /* ---------- 规格表：iOS 设置风格的 inset grouped list ---------- */
-  .section { padding: 72px 0; }
-  .section > .prose > h2 {
-    font-size: 28px; line-height: 1.2143; font-weight: 600; letter-spacing: -0.015em;  /* Title 1 */
-    margin-bottom: 28px;
-  }
-  .list {
-    background: var(--card); border-radius: 18px; overflow: hidden;
-    border: 1px solid var(--line);
-  }
-  .row {
-    display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline;
-    padding: 14px 20px; font-size: 16px; line-height: 1.3125;              /* Callout */
-  }
-  .row + .row { border-top: 1px solid var(--line); }
-  .row dt { color: var(--ink); font-weight: 400; }
-  .row dd { color: var(--ink-2); text-align: right; word-break: break-all; }
-  .row dd.mono { font-family: var(--font-mono); font-size: 13px; line-height: 18px; letter-spacing: 0; }
-
-  /* ---------- 安装步骤 ---------- */
-  .steps { list-style: none; padding: 0; counter-reset: step; }
-  .steps li {
-    counter-increment: step; position: relative; padding-left: 44px;
-    font-size: 17px; line-height: 1.4118; margin-bottom: 18px;
-  }
-  .steps li::before {
-    content: counter(step);
-    position: absolute; left: 0; top: -2px;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: var(--ink); color: var(--bg);
-    font-size: 15px; font-weight: 600; line-height: 28px; text-align: center;
-  }
-  .steps li span { color: var(--ink-2); }
-
-  .note { font-size: 13px; line-height: 18px; color: var(--ink-2); margin-top: 20px; }   /* Footnote */
-  .note a { text-decoration: underline; text-underline-offset: 3px; }
-
-  /* ---------- 扫码 ---------- */
-  .qr-card {
-    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
-    margin-top: 40px; padding: 24px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-  }
-  .qr-card img { width: 132px; height: 132px; padding: 8px; background: #fff; border-radius: 12px; display: block; }
-  .qr-card .qr-text { font-size: 17px; line-height: 1.4118; }
-  .qr-card .qr-text small { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0; color: var(--ink-2); }
-
-  /* ---------- 页脚 ---------- */
-  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; }
-  footer p { font-size: 13px; line-height: 18px; color: var(--ink-2); }
-  footer p + p { margin-top: 6px; }
-
-  /* ---------- 入场动效：只动 transform/opacity，可被系统减弱 ---------- */
-  @media (prefers-reduced-motion: no-preference) {
-    .rise { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
-    .rise-1 { animation-delay: .05s } .rise-2 { animation-delay: .12s } .rise-3 { animation-delay: .19s }
-    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  }
-
-  /* ---------- 增强对比 ---------- */
-  @media (prefers-contrast: more) {
-    :root { --ink-2: #4a4a4f; --line: #8e8e93; }
-    .chrome { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  }
-
-  /* ---------- 宽屏尺寸级：按 size class 调整，不按设备名 ---------- */
-  @media (min-width: 734px) {
-    h1 { font-size: 80px; line-height: 1.0625; letter-spacing: -0.025em; }   /* 桌面大标题 */
-    .tagline { font-size: 28px; line-height: 1.2143; letter-spacing: -0.015em; }
-    .hero { padding: 128px 0 104px; }
-    .pillars-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
-    .row { grid-template-columns: 160px 1fr; padding: 16px 24px; }
-  }
+  @media(prefers-contrast:more){:root{--ink2:#4a4a4f;--line:#8e8e93}}
 </style>
 </head>
 <body>
 
-<nav class="chrome" aria-label="站点导航">
+<nav class="nav" aria-label="主导航">
   <div class="wrap">
-    <a class="brand" href="#top">学者净土</a>
-    <a class="download-link" href="#download">下载</a>
+    <a class="logo" href="#top">学者净土</a>
+    <ul>
+      <li><a href="#statement">理念</a></li>
+      <li><a href="#specs">技术规格</a></li>
+      <li><a href="#install">安装</a></li>
+    </ul>
   </div>
 </nav>
 
 <main id="top">
 
-  <header class="hero wrap">
-    <p class="eyebrow rise rise-1">Scholar Sanctuary</p>
-    <h1 class="rise rise-1">学者净土</h1>
-    <p class="tagline rise rise-2">匿名 · 同行互评 · 学术擂台<br>按真东西说话，不按头衔。</p>
-    <div class="cta-row rise rise-3" id="download">
-      <a class="btn" href="https://github.com/JRpt-del/scholar-arena/releases/download/v0.1.0/scholar-arena-v0.1.0-release.apk">下载 APK</a>
+  <section class="hero wrap">
+    <h1>学者净土</h1>
+    <p class="lede">匿名 · 同行互评 · 学术擂台。<br>按真东西说话，不按头衔。</p>
+    <div class="cta">
+      <a class="primary" href="https://github.com/JRpt-del/scholar-arena/releases/download/v0.1.0/scholar-arena-v0.1.0-release.apk">下载 APK</a>
+      <a class="secondary" href="#specs">技术规格</a>
     </div>
-    <p class="hero-meta rise rise-3">6.4 MB<span class="dot">·</span>Android 8.0 及以上<span class="dot">·</span>v0.1.0</p>
-  </header>
+    <p class="fineprint">Android 8.0 及以上 · 6.4&nbsp;MB · v0.1.0</p>
+  </section>
 
-  <section class="pillars" aria-label="核心理念">
-    <div class="wrap pillars-grid">
-      <div class="pillar">
-        <h2>匿名进入</h2>
-        <p>系统不存真实姓名、单位、职务，也不存你是学生还是老师。进来只有一个假名。</p>
-      </div>
-      <div class="pillar">
-        <h2>同行互评</h2>
-        <p>双盲评议，以作品为准。擂台七阶段从命题到归档，每一步留痕、可追溯。</p>
-      </div>
-      <div class="pillar">
-        <h2>信任分加权</h2>
-        <p>权重随评议质量累积，不随头衔。原创性、论证、证据三个维度按信任分逐级解锁。</p>
-      </div>
+  <section class="section alt" id="statement">
+    <div class="wrap">
+      <p class="eyebrow">理念</p>
+      <p class="statement">掌声给作品，<span class="soft">不给名字。</span></p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="spec-title">
-    <div class="prose">
-      <h2 id="spec-title">安装包信息</h2>
-      <dl class="list">
-        <div class="row"><dt>版本</dt><dd>0.1.0（versionCode 1）</dd></div>
-        <div class="row"><dt>包名</dt><dd class="mono">com.scholarsanctuary.app</dd></div>
-        <div class="row"><dt>系统要求</dt><dd>Android 8.0 及以上（minSdk 26）</dd></div>
-        <div class="row"><dt>签名</dt><dd>正式签名 · Scholar Sanctuary</dd></div>
-        <div class="row"><dt>SHA-256</dt><dd class="mono">04c551e22ab309386910e60efba94ee9ecc4dceea7ca2318f88fa41516739439</dd></div>
+  <section class="section" id="specs">
+    <div class="wrap">
+      <div class="specs-head"><h2>技术规格</h2></div>
+      <dl class="specs">
+        <div class="spec-row"><dt>版本</dt><dd>0.1.0</dd></div>
+        <div class="spec-row"><dt>包名</dt><dd class="mono">com.scholarsanctuary.app</dd></div>
+        <div class="spec-row"><dt>系统要求</dt><dd>Android 8.0 及以上</dd></div>
+        <div class="spec-row"><dt>签名</dt><dd>Scholar Sanctuary</dd></div>
+        <div class="spec-row"><dt>大小</dt><dd>6.4&nbsp;MB</dd></div>
+        <div class="spec-row"><dt>SHA-256</dt><dd class="mono">04c551e22ab309386910e60efba94ee9ecc4dceea7ca2318f88fa41516739439</dd></div>
       </dl>
-
-      <div class="qr-card">
-        <img src="qr.png" alt="扫码打开下载页" width="132" height="132">
-        <div class="qr-text">
-          手机扫码直达本页
-          <small>jrpt-del.github.io/scholar-arena</small>
-        </div>
+      <div class="scan">
+        <img src="qr.png" alt="二维码" width="104" height="104">
+        <p>扫一扫，手机打开<br><code>jrpt-del.github.io/scholar-arena</code></p>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="steps-title" style="padding-top: 0">
-    <div class="prose">
-      <h2 id="steps-title">安装步骤</h2>
+  <section class="section alt" id="install">
+    <div class="wrap">
+      <div class="install-head"><h2>如何安装</h2></div>
       <ol class="steps">
-        <li>点上方按钮，下载 APK。<span>用系统浏览器打开，不要用微信内置浏览器。</span></li>
-        <li>下拉通知栏，点「已下载」打开文件。<span>系统提示「未知来源应用」时，允许当前浏览器安装。</span></li>
-        <li>回桌面，找到「学者净土」。</li>
+        <li class="step"><span class="num">01</span><span class="txt">下载安装包<small>用系统浏览器打开本页，点上方「下载 APK」。不要用微信内置浏览器。</small></span></li>
+        <li class="step"><span class="num">02</span><span class="txt">打开文件<small>下拉通知栏，点「已下载」。系统提示未知来源时，允许当前浏览器安装。</small></span></li>
+        <li class="step"><span class="num">03</span><span class="txt">完成<small>回到桌面，找到「学者净土」。</small></span></li>
       </ol>
-      <p class="note">当前为原型预览版：三个核心页面可完整操作，暂不含联网功能。如遇闪退或渲染异常，请到 <a href="https://github.com/JRpt-del/scholar-arena/issues">Issues</a> 反馈机型与现象。</p>
     </div>
   </section>
-
-  <footer>
-    <div class="prose">
-      <p>学者净土 · 平台不存任何真实身份字段。</p>
-      <p>Copyright © 2026 Scholar Sanctuary. All rights reserved.</p>
-    </div>
-  </footer>
 
 </main>
+
+<footer>
+  <div class="wrap legal">
+    <span>Copyright © 2026 Scholar Sanctuary. 保留所有权利。</span>
+    <span>平台不存任何真实身份字段</span>
+  </div>
+</footer>
+
 </body>
 </html>
